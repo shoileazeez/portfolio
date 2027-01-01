@@ -17,7 +17,7 @@ async function sendNotification(message: { id: number; name: string; email: stri
       Messages: [
         {
           From: { Email: process.env.MAILJET_FROM_EMAIL || 'portfolio@shoile.dev', Name: 'Portfolio contact form' },
-          To: [{ Email: process.env.MAILJET_TO_EMAIL || 'shoileabdulazeez@gmail.com', Name: 'Shoile Abdulazeez' }],
+          To: [{ Email: process.env.MAILJET_TO_EMAIL || 'shoabdulazeez@gmail.com', Name: 'Shoile Abdulazeez' }],
           Subject: `Portfolio inquiry: ${message.subject || 'New message'}`,
           TextPart: `Name: ${message.name}\nEmail: ${message.email}\nSubject: ${message.subject || '—'}\n\n${message.message}\n\nContact #${message.id}`,
           HTMLPart: `<p><strong>${escapeHtml(message.name)}</strong> (${escapeHtml(message.email)})</p><p>${escapeHtml(message.message).replace(/\n/g, '<br/>')}</p>`,

@@ -15,7 +15,7 @@ export const personalInfo = {
   avatar: "https://avatars.githubusercontent.com/u/170754445?s=400&u=f38310f962ed1a442e43496faaa144419df0e09a&v=4",
   github: "https://github.com/shoileazeez",
   linkedin: "https://linkedin.com/in/shoile-abdulazeez",
-  email: "shoileabdulazeez@gmail.com"
+  email: "shoabdulazeez@gmail.com"
 };
 
 export const education = [

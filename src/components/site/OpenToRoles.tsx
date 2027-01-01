@@ -5,7 +5,7 @@ import type { PersonalInfo } from '@/lib/queries'
 export function OpenToRoles({ info }: { info: PersonalInfo | null }) {
   const bookingUrl = bookingUrlFor(info)
   const resumeUrl = info?.resume_url
-  const email = info?.email ?? 'shoileabdulazeez@gmail.com'
+  const email = info?.email ?? 'shoabdulazeez@gmail.com'
 
   return (
     <section aria-labelledby="roles-title" className="border-b border-border py-16 sm:py-20">

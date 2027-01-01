@@ -9,6 +9,7 @@ import {
   FileText,
   FolderKanban,
   Inbox,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   UserRound,
@@ -20,8 +21,9 @@ import { WritingPanel } from './WritingPanel'
 import { InboxPanel } from './InboxPanel'
 import { ExperiencePanel } from './ExperiencePanel'
 import { ProfilePanel } from './ProfilePanel'
+import { SecurityPanel } from './SecurityPanel'
 
-type SectionKey = 'overview' | 'case-studies' | 'projects' | 'writing' | 'inbox' | 'experience' | 'profile'
+type SectionKey = 'overview' | 'case-studies' | 'projects' | 'writing' | 'inbox' | 'experience' | 'profile' | 'security'
 
 const SECTIONS: {
   key: SectionKey
@@ -78,6 +80,13 @@ const SECTIONS: {
     description: 'Name, headline, bio and contact links used across the site.',
     group: 'Site',
     icon: UserRound,
+  },
+  {
+    key: 'security',
+    label: 'Security',
+    description: 'Change the password used to sign in to this control room.',
+    group: 'Site',
+    icon: KeyRound,
   },
 ]
 
@@ -231,6 +240,7 @@ export function AdminDashboard({ avatar, name = 'Shoile Abdulazeez' }: { avatar?
           {section === 'inbox' ? <InboxPanel onChanged={refreshBadge} /> : null}
           {section === 'experience' ? <ExperiencePanel /> : null}
           {section === 'profile' ? <ProfilePanel /> : null}
+          {section === 'security' ? <SecurityPanel /> : null}
         </div>
       </main>
     </div>

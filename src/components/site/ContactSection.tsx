@@ -4,7 +4,7 @@ import { bookingUrlFor } from '@/lib/site'
 import type { PersonalInfo } from '@/lib/queries'
 
 export function ContactSection({ info }: { info: PersonalInfo | null }) {
-  const email = info?.email ?? 'shoileabdulazeez@gmail.com'
+  const email = info?.email ?? 'shoabdulazeez@gmail.com'
   const bookingUrl = bookingUrlFor(info)
 
   return (

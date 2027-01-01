@@ -5,7 +5,7 @@ import type { PersonalInfo } from '@/lib/queries'
 
 export function SiteFooter({ info }: { info: PersonalInfo | null }) {
   const name = info?.name ?? 'Shoile Abdulazeez'
-  const email = info?.email ?? 'shoileabdulazeez@gmail.com'
+  const email = info?.email ?? 'shoabdulazeez@gmail.com'
   const year = new Date().getFullYear()
   const surname = (name.split(' ').pop() ?? 'Abdulazeez').toUpperCase()
   const bookingUrl = bookingUrlFor(info)

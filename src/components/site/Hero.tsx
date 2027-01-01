@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarClock, FileText } from 'lucide-react'
+import { CountUp } from './CountUp'
 import { RunLog } from './RunLog'
 import { bookingUrlFor } from '@/lib/site'
 import type { AgentRun, PersonalInfo } from '@/lib/queries'
@@ -57,14 +58,14 @@ export function Hero({
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="press inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
               <CalendarClock className="h-4 w-4" aria-hidden="true" />
               Book a discovery call
             </a>
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
+              className="press inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground hover:border-foreground/40"
             >
               Read the case studies
               <ArrowDownRight className="h-4 w-4" />
@@ -87,7 +88,9 @@ export function Hero({
             {stats.map((stat) => (
               <div key={stat.label}>
                 <dt className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{stat.label}</dt>
-                <dd className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{stat.value}</dd>
+                <dd className="mt-2 text-3xl font-semibold tracking-[-0.04em]">
+                  <CountUp value={stat.value} />
+                </dd>
               </div>
             ))}
           </dl>

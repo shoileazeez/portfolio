@@ -14,7 +14,7 @@ export function SiteFooter({ info }: { info: PersonalInfo | null }) {
   return (
     <footer className="relative overflow-hidden border-t border-border">
       <div className="shell pt-20 sm:pt-24">
-        <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+        <div data-reveal className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
           <div>
             <p className="eyebrow">Have a workflow to automate — or a team to join?</p>
             <a

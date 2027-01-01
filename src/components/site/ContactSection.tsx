@@ -10,7 +10,7 @@ export function ContactSection({ info }: { info: PersonalInfo | null }) {
   return (
     <section id="contact" className="scroll-mt-16 py-20 sm:py-28" aria-labelledby="contact-title">
       <div className="shell grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-        <div>
+        <div data-reveal>
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
             <span className="eyebrow text-foreground">Contact</span>
@@ -83,7 +83,7 @@ export function ContactSection({ info }: { info: PersonalInfo | null }) {
           </dl>
         </div>
 
-        <div className="panel p-6 sm:p-8">
+        <div data-reveal style={{ '--reveal-delay': '90ms' } as React.CSSProperties} className="panel p-6 sm:p-8">
           <ContactForm />
         </div>
       </div>

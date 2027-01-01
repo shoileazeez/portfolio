@@ -2,6 +2,7 @@ import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Toaster } from '@/components/ui/sonner'
+import { ScrollReveal } from '@/components/site/ScrollReveal'
 import { generateSiteMetadata } from '@/lib/metadata'
 
 const plexSans = IBM_Plex_Sans({
@@ -30,8 +31,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background`} suppressHydrationWarning>
       <body className="font-sans min-h-screen bg-background text-foreground">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('reveal-ready')",
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
+          <ScrollReveal />
           <Toaster position="bottom-right" closeButton />
         </ThemeProvider>
       </body>

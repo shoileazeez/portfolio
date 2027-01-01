@@ -2,7 +2,7 @@ export function Marquee({ items }: { items: string[] }) {
   const doubled = [...items, ...items]
 
   return (
-    <div className="relative overflow-hidden border-b border-border bg-card/50 py-4" aria-label={items.join(', ')}>
+    <div className="marquee-mask relative overflow-hidden border-b border-border bg-card/50 py-4" aria-label={items.join(', ')}>
       <div className="marquee-track flex w-max">
         {doubled.map((item, index) => (
           <span

@@ -51,8 +51,13 @@ export function ProcessSection() {
         <SectionHeading label="How we work together" title="A short path from messy workflow to shipped system." />
 
         <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((item) => (
-            <li key={item.step} className="border-t border-border pt-6">
+          {STEPS.map((item, index) => (
+            <li
+              key={item.step}
+              data-reveal
+              style={{ '--reveal-delay': `${Math.min(index, 3) * 80}ms` } as React.CSSProperties}
+              className="border-t border-border pt-6"
+            >
               <span className="font-mono text-sm tracking-[0.1em] text-primary">{item.step}</span>
               <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{item.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{item.body}</p>
@@ -73,8 +78,13 @@ export function ProcessSection() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {PRICING.map((tier) => (
-              <article key={tier.title} className="panel flex flex-col p-7">
+            {PRICING.map((tier, index) => (
+              <article
+                key={tier.title}
+                data-reveal
+                style={{ '--reveal-delay': `${Math.min(index, 2) * 90}ms` } as React.CSSProperties}
+                className="panel lift flex flex-col p-7"
+              >
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{tier.tag}</span>
                 <h4 className="mt-3 text-xl font-semibold tracking-[-0.025em]">{tier.title}</h4>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{tier.body}</p>

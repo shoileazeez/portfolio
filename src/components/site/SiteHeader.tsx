@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
@@ -21,9 +21,23 @@ export function SiteHeader({
   name?: string
 }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 border-b bg-background/80 backdrop-blur-xl transition-shadow duration-300 ${
+        scrolled ? 'border-border shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)]' : 'border-border/60'
+      }`}
+    >
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3" aria-label={`${name} — home`}>
           {avatar ? (
@@ -46,7 +60,7 @@ export function SiteHeader({
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="nav-item text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -57,7 +71,7 @@ export function SiteHeader({
           <ThemeToggle />
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="press inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
           >
             Start a project
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -16,8 +16,13 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
         />
 
         <ul className="mt-14 border-t border-border">
-          {projects.map((project) => (
-            <li key={project.id} className="border-b border-border">
+          {projects.map((project, index) => (
+            <li
+              key={project.id}
+              data-reveal
+              style={{ '--reveal-delay': `${Math.min(index, 4) * 60}ms` } as React.CSSProperties}
+              className="border-b border-border"
+            >
               <Link
                 href={`/projects/${project.slug}`}
                 className="group grid grid-cols-[52px_1fr_auto] items-start gap-4 py-7 transition-colors sm:grid-cols-[92px_1fr_auto] sm:gap-8"

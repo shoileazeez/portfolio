@@ -10,7 +10,7 @@ export function SectionHeading({
   align?: 'left' | 'center'
 }) {
   return (
-    <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+    <div data-reveal className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <div className={`flex items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
         <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
         <span className="eyebrow text-foreground">{label}</span>

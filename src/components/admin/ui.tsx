@@ -225,7 +225,12 @@ export async function apiRequest<T = unknown>(url: string, options: RequestInit 
   })
 
   if (response.status === 401) {
-    window.location.href = '/admin'
+    try {
+      sessionStorage.setItem('admin-auth-required', '1')
+    } catch {
+      // Storage blocked — the redirect still protects the data.
+    }
+    window.location.assign('/admin')
     throw new Error('Session expired. Sign in again.')
   }
 

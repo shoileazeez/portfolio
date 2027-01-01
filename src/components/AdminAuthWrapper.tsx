@@ -14,11 +14,21 @@ export function AdminAuthWrapper({ children }: { children: React.ReactNode }) {
       try {
         const response = await fetch('/api/admin/auth/verify', { credentials: 'include', cache: 'no-store' })
         if (!response.ok) {
+          try {
+            sessionStorage.setItem('admin-auth-required', '1')
+          } catch {
+            // Storage blocked — the redirect still protects the dashboard.
+          }
           if (!cancelled) router.replace('/admin')
           return
         }
         if (!cancelled) setStatus('allowed')
       } catch {
+        try {
+          sessionStorage.setItem('admin-auth-required', '1')
+        } catch {
+          // Storage blocked — the redirect still protects the dashboard.
+        }
         if (!cancelled) router.replace('/admin')
       }
     }

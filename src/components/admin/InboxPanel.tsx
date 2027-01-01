@@ -45,11 +45,20 @@ export function InboxPanel({ onChanged }: { onChanged: () => void }) {
     load()
   }, [load])
 
-  async function setStatus(message: Message, status: Message['status']) {
+  async function setStatus(message: Message, status: Message['status'], options: { silent?: boolean } = {}) {
     try {
       await apiRequest(`/api/contacts/${message.id}`, { method: 'PATCH', body: JSON.stringify({ status }) })
       setMessages((current) => current.map((item) => (item.id === message.id ? { ...item, status } : item)))
       onChanged()
+      if (!options.silent) {
+        const labels: Record<Message['status'], string> = {
+          new: 'Marked as new',
+          read: 'Marked as read',
+          replied: 'Marked as replied',
+          archived: 'Archived',
+        }
+        toast.success(labels[status])
+      }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not update message')
     }
@@ -58,7 +67,7 @@ export function InboxPanel({ onChanged }: { onChanged: () => void }) {
   async function toggle(message: Message) {
     const next = expanded === message.id ? null : message.id
     setExpanded(next)
-    if (next && message.status === 'new') await setStatus(message, 'read')
+    if (next && message.status === 'new') await setStatus(message, 'read', { silent: true })
   }
 
   async function remove(id: number) {

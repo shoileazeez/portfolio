@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { toast } from 'sonner'
 
 export function AdminLogin({ avatar, name = 'Shoile Abdulazeez' }: { avatar?: string | null; name?: string }) {
   const [email, setEmail] = useState('')
@@ -12,6 +13,17 @@ export function AdminLogin({ avatar, name = 'Shoile Abdulazeez' }: { avatar?: st
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const router = useRouter()
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('admin-auth-required')) {
+        sessionStorage.removeItem('admin-auth-required')
+        toast.error('Please sign in to continue.')
+      }
+    } catch {
+      // Storage blocked — nothing to announce.
+    }
+  }, [])
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
@@ -33,10 +45,12 @@ export function AdminLogin({ avatar, name = 'Shoile Abdulazeez' }: { avatar?: st
         return
       }
 
+      toast.success('Signed in — welcome back')
       router.replace('/admin/dashboard')
       router.refresh()
     } catch {
       setError('Network error — try again.')
+      toast.error('Network error — check your connection.')
     } finally {
       setBusy(false)
     }

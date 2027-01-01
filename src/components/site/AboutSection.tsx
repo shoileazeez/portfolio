@@ -16,7 +16,7 @@ export function AboutSection({
       <div className="shell">
         <SectionHeading label="About" title="Engineer first, operator at heart." />
 
-        <div className="mt-14 grid gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+        <div data-reveal className="mt-14 grid gap-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
           <div>
             <div className="flex items-center gap-5">
               {info?.avatar ? (

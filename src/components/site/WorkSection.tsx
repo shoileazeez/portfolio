@@ -31,7 +31,7 @@ export function WorkSection({ caseStudies }: { caseStudies: CaseStudy[] }) {
           description="Long-form write-ups of real builds: the constraint, the architecture I chose, what I traded away and what changed after launch."
         />
 
-        <article className="group panel mt-14 grid overflow-hidden transition-colors duration-300 hover:border-primary/40 lg:grid-cols-[1.05fr_0.95fr]">
+        <article data-reveal className="group panel lift mt-14 grid overflow-hidden hover:border-primary/40 lg:grid-cols-[1.05fr_0.95fr]">
           <Link href={`/work/${featured.slug}`} className="relative block overflow-hidden" tabIndex={-1} aria-hidden="true">
             {featured.cover_image ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -77,10 +77,12 @@ export function WorkSection({ caseStudies }: { caseStudies: CaseStudy[] }) {
 
         {rest.length > 0 ? (
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {rest.map((study) => (
+            {rest.map((study, index) => (
               <article
                 key={study.id}
-                className="group panel flex flex-col overflow-hidden transition-colors duration-300 hover:border-primary/40"
+                data-reveal
+                style={{ '--reveal-delay': `${Math.min(index, 3) * 80}ms` } as React.CSSProperties}
+                className="group panel lift flex flex-col overflow-hidden hover:border-primary/40"
               >
                 <Link href={`/work/${study.slug}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
                   {study.cover_image ? (

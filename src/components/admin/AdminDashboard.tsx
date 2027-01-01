@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { toast } from 'sonner'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
@@ -123,7 +124,9 @@ export function AdminDashboard({ avatar, name = 'Shoile Abdulazeez' }: { avatar?
   }, [refreshBadge])
 
   async function handleLogout() {
+    const toastId = toast.loading('Signing out…')
     await fetch('/api/admin/auth/logout', { method: 'POST' }).catch(() => {})
+    toast.success('Signed out', { id: toastId })
     router.replace('/admin')
   }
 

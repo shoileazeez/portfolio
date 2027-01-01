@@ -69,9 +69,11 @@ export function Services() {
         />
 
         <div className="mt-14 border-t border-border">
-          {SYSTEMS.map((system) => (
+          {SYSTEMS.map((system, index) => (
             <article
               key={system.title}
+              data-reveal
+              style={{ '--reveal-delay': `${Math.min(index, 3) * 70}ms` } as React.CSSProperties}
               className="group grid gap-6 border-b border-border py-10 lg:grid-cols-[64px_1fr_1fr] lg:gap-12"
             >
               <span className="grid h-12 w-12 place-items-center rounded-xl border border-border bg-card text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">

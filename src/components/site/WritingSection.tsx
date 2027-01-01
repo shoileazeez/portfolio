@@ -4,9 +4,13 @@ import { SectionHeading } from './SectionHeading'
 import { formatDate } from '@/lib/format'
 import type { Post } from '@/lib/queries'
 
-function PostCard({ post }: { post: Post }) {
+function PostCard({ post, delay = 0 }: { post: Post; delay?: number }) {
   return (
-    <article className="group panel flex flex-col overflow-hidden transition-colors duration-300 hover:border-primary/40">
+    <article
+      data-reveal
+      style={{ '--reveal-delay': `${delay}ms` } as React.CSSProperties}
+      className="group panel lift flex flex-col overflow-hidden hover:border-primary/40"
+    >
       <Link href={`/writing/${post.slug}`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
         {post.cover_image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -61,14 +65,16 @@ function PostCard({ post }: { post: Post }) {
   )
 }
 
-function ExternalCard({ post }: { post: Post }) {
+function ExternalCard({ post, delay = 0 }: { post: Post; delay?: number }) {
   const href = post.external_url || '#'
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group panel flex h-full gap-5 p-6 transition-colors duration-300 hover:border-primary/50 sm:p-7"
+      data-reveal
+      style={{ '--reveal-delay': `${delay}ms` } as React.CSSProperties}
+      className="group panel lift flex h-full gap-5 p-6 hover:border-primary/50 sm:p-7"
     >
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
         <Linkedin className="h-5 w-5" aria-hidden="true" />
@@ -107,8 +113,8 @@ export function WritingSection({ posts }: { posts: Post[] }) {
 
         {internal.length > 0 ? (
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {internal.slice(0, 3).map((post) => (
-              <PostCard key={post.id} post={post} />
+            {internal.slice(0, 3).map((post, index) => (
+              <PostCard key={post.id} post={post} delay={Math.min(index, 2) * 90} />
             ))}
           </div>
         ) : null}
@@ -122,8 +128,8 @@ export function WritingSection({ posts }: { posts: Post[] }) {
             </div>
 
             <div className="mt-7 grid gap-5 md:grid-cols-2">
-              {external.map((post) => (
-                <ExternalCard key={post.id} post={post} />
+              {external.map((post, index) => (
+                <ExternalCard key={post.id} post={post} delay={Math.min(index, 1) * 90} />
               ))}
             </div>
           </div>

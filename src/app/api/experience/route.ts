@@ -1,46 +1,39 @@
-import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import { NextRequest, NextResponse } from 'next/server'
+import pool from '@/lib/db'
+import { requireAdmin, readJson, jsonError } from '@/lib/api'
+import { experienceSchema, validationError } from '@/lib/validation'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
-    const client = await pool.connect();
-    try {
-      const result = await client.query('SELECT * FROM experience ORDER BY id DESC');
-      return NextResponse.json(result.rows);
-    } finally {
-      client.release();
-    }
+    const { rows } = await pool.query(
+      'SELECT id, title, company, period, description, achievements, technologies, company_url FROM experience ORDER BY id DESC',
+    )
+    return NextResponse.json(rows)
   } catch (error) {
-    console.error('Error fetching experience:', error);
-    return NextResponse.json({ error: 'Failed to fetch experience' }, { status: 500 });
+    console.error('[v0] fetching experience failed', error)
+    return jsonError('Could not load experience', 500)
   }
 }
 
 export async function POST(request: NextRequest) {
+  const user = await requireAdmin(request)
+  if (!user) return jsonError('Unauthorized', 401)
+
+  const parsed = experienceSchema.safeParse(await readJson(request))
+  if (!parsed.success) return jsonError('Validation failed', 422, { issues: validationError(parsed.error).issues })
+
+  const data = parsed.data
   try {
-    const data = await request.json();
-    const client = await pool.connect();
-    
-    try {
-      const result = await client.query(`
-        INSERT INTO experience (title, company, period, description, achievements, technologies)
-        VALUES ($1, $2, $3, $4, $5, $6)
-        RETURNING *
-      `, [
-        data.title,
-        data.company,
-        data.period,
-        data.description,
-        data.achievements,
-        data.technologies
-      ]);
-      
-      return NextResponse.json(result.rows[0]);
-    } finally {
-      client.release();
-    }
+    const { rows } = await pool.query(
+      `INSERT INTO experience (title, company, period, description, achievements, technologies, company_url)
+       VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+      [data.title, data.company, data.period, data.description, data.achievements, data.technologies, data.company_url],
+    )
+    return NextResponse.json(rows[0], { status: 201 })
   } catch (error) {
-    console.error('Error creating experience:', error);
-    return NextResponse.json({ error: 'Failed to create experience' }, { status: 500 });
+    console.error('[v0] creating experience failed', error)
+    return jsonError('Could not create experience', 500)
   }
 }

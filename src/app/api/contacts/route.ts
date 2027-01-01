@@ -1,150 +1,71 @@
-import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
-import { withAuth } from '@/lib/middleware';
+import { NextRequest, NextResponse } from 'next/server'
+import pool from '@/lib/db'
+import { readJson, jsonError, requireAdmin, escapeHtml } from '@/lib/api'
+import { contactSchema, validationError } from '@/lib/validation'
 
-const Mailjet = require('node-mailjet');
+export const dynamic = 'force-dynamic'
 
-// Initialize Mailjet with environment variables
-const mailjet = new Mailjet({
-  apiKey: process.env.MAILJET_API_KEY,
-  apiSecret: process.env.MAILJET_SECRET_KEY
-});
+async function sendNotification(message: { id: number; name: string; email: string; subject: string | null; message: string }) {
+  const apiKey = process.env.MAILJET_API_KEY
+  const apiSecret = process.env.MAILJET_SECRET_KEY
+  if (!apiKey || !apiSecret) return
+
+  try {
+    const Mailjet = require('node-mailjet')
+    const mailjet = new Mailjet({ apiKey, apiSecret })
+    await mailjet.post('send', { version: 'v3.1' }).request({
+      Messages: [
+        {
+          From: { Email: process.env.MAILJET_FROM_EMAIL || 'portfolio@shoile.dev', Name: 'Portfolio contact form' },
+          To: [{ Email: process.env.MAILJET_TO_EMAIL || 'shoabdulazeez@gmail.com', Name: 'Shoile Abdulazeez' }],
+          Subject: `Portfolio inquiry: ${message.subject || 'New message'}`,
+          TextPart: `Name: ${message.name}\nEmail: ${message.email}\nSubject: ${message.subject || '—'}\n\n${message.message}\n\nContact #${message.id}`,
+          HTMLPart: `<p><strong>${escapeHtml(message.name)}</strong> (${escapeHtml(message.email)})</p><p>${escapeHtml(message.message).replace(/\n/g, '<br/>')}</p>`,
+        },
+      ],
+    })
+  } catch (error) {
+    console.error('[v0] contact email notification failed', error)
+  }
+}
 
 export async function POST(request: NextRequest) {
+  const body = await readJson(request)
+  if (!body) return jsonError('Invalid request body', 400)
+
+  // Honeypot field — filled in only by bots.
+  if (typeof body.company === 'string' && body.company.trim().length > 0) {
+    return NextResponse.json({ ok: true }, { status: 201 })
+  }
+
+  const parsed = contactSchema.safeParse(body)
+  if (!parsed.success) return jsonError('Validation failed', 422, { issues: validationError(parsed.error).issues })
+
+  const { name, email, subject, message } = parsed.data
   try {
-    const { name, email, subject, message } = await request.json();
-
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required' },
-        { status: 400 }
-      );
-    }
-
-    const client = await pool.connect();
-    
-    try {
-      // Save contact to database
-      const result = await client.query(`
-        INSERT INTO contacts (name, email, subject, message)
-        VALUES ($1, $2, $3, $4)
-        RETURNING *
-      `, [name, email, subject || 'Contact Form Submission', message]);
-
-      const contact = result.rows[0];
-
-      // Send email via Mailjet
-      try {
-        await mailjet
-          .post("send", { version: 'v3.1' })
-          .request({
-            Messages: [
-              {
-                From: {
-                  Email: process.env.MAILJET_FROM_EMAIL || 'shoabdulazeez@gmail.com',
-                  Name: 'Portfolio Contact Form'
-                },
-                To: [
-                  {
-                    Email: process.env.MAILJET_TO_EMAIL || 'shoabdulazeez@gmail.com',
-                    Name: 'Shoile Abdulazeez'
-                  }
-                ],
-                Subject: `Portfolio Contact: ${subject || 'New Message'}`,
-                HTMLPart: `
-                  <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                    <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">
-                      New Contact Form Submission
-                    </h2>
-                    <div style="margin: 20px 0;">
-                      <p><strong>Name:</strong> ${name}</p>
-                      <p><strong>Email:</strong> ${email}</p>
-                      <p><strong>Subject:</strong> ${subject || 'No subject provided'}</p>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; border-left: 4px solid #007bff; margin: 20px 0;">
-                      <h3 style="margin-top: 0; color: #333;">Message:</h3>
-                      <p style="white-space: pre-wrap; line-height: 1.6;">${message}</p>
-                    </div>
-                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #666;">
-                      <p>This email was sent from your portfolio contact form.</p>
-                      <p>Contact ID: ${contact.id}</p>
-                      <p>Timestamp: ${new Date(contact.created_at).toLocaleString()}</p>
-                    </div>
-                  </div>
-                `,
-                TextPart: `
-New Contact Form Submission
-
-Name: ${name}
-Email: ${email}
-Subject: ${subject || 'No subject provided'}
-
-Message:
-${message}
-
----
-Contact ID: ${contact.id}
-Timestamp: ${new Date(contact.created_at).toLocaleString()}
-                `
-              }
-            ]
-          });
-
-        console.log('Email sent successfully via Mailjet');
-      } catch (emailError) {
-        console.error('Error sending email:', emailError);
-        // Don't fail the request if email fails, but log the error
-      }
-
-      return NextResponse.json({
-        message: 'Contact form submitted successfully',
-        contact: {
-          id: contact.id,
-          name: contact.name,
-          email: contact.email,
-          subject: contact.subject,
-          created_at: contact.created_at
-        }
-      });
-      
-    } finally {
-      client.release();
-    }
+    const { rows } = await pool.query(
+      `INSERT INTO contacts (name, email, subject, message) VALUES ($1,$2,$3,$4)
+       RETURNING id, name, email, subject, message, status, created_at`,
+      [name, email, subject, message],
+    )
+    const contact = rows[0]
+    await sendNotification(contact)
+    return NextResponse.json({ ok: true, id: contact.id }, { status: 201 })
   } catch (error) {
-    console.error('Error processing contact form:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    console.error('[v0] saving contact failed', error)
+    return jsonError('Could not send message', 500)
   }
 }
 
 export async function GET(request: NextRequest) {
-  try {
-    const user = await withAuth(request);
-    if (!user) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
-    }
+  const user = await requireAdmin(request)
+  if (!user) return jsonError('Unauthorized', 401)
 
-    const client = await pool.connect();
-    try {
-      const result = await client.query(`
-        SELECT * FROM contacts 
-        ORDER BY created_at DESC
-      `);
-      
-      return NextResponse.json(result.rows);
-    } finally {
-      client.release();
-    }
+  try {
+    const { rows } = await pool.query('SELECT * FROM contacts ORDER BY created_at DESC LIMIT 200')
+    return NextResponse.json(rows)
   } catch (error) {
-    console.error('Error fetching contacts:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    console.error('[v0] fetching contacts failed', error)
+    return jsonError('Could not load messages', 500)
   }
 }

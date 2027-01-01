@@ -1,59 +1,47 @@
 #!/usr/bin/env tsx
 
-import { config } from 'dotenv';
-import pool from '../src/lib/db';
-import bcrypt from 'bcryptjs';
+import { config } from 'dotenv'
+import bcrypt from 'bcryptjs'
 
-// Load environment variables
-config({ path: '.env.local' });
+config({ path: '.env.local' })
+config({ path: '.env.development.local' })
 
-async function createAdminUser() {
-  const email = process.argv[2];
-  const password = process.argv[3];
+const MIN_PASSWORD_LENGTH = 8
 
-  if (!email || !password) {
-    console.error('Usage: npm run create-admin <email> <password>');
-    process.exit(1);
+async function main() {
+  const [emailArg, passwordArg] = process.argv.slice(2)
+
+  if (!emailArg || !passwordArg) {
+    console.error('Usage: npm run create-admin <email> <password>')
+    console.error('If the email already exists, its password is updated instead.')
+    process.exit(1)
   }
 
+  if (passwordArg.length < MIN_PASSWORD_LENGTH) {
+    console.error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`)
+    process.exit(1)
+  }
+
+  const email = emailArg.trim().toLowerCase()
+  const { default: pool } = await import('../src/lib/db')
+
   try {
-    const client = await pool.connect();
-    
-    try {
-      // Check if user already exists
-      const existingUser = await client.query(
-        'SELECT id FROM admin_users WHERE email = $1',
-        [email]
-      );
+    const passwordHash = await bcrypt.hash(passwordArg, 10)
+    const existing = await pool.query('SELECT id FROM admin_users WHERE email = $1', [email])
 
-      if (existingUser.rows.length > 0) {
-        console.error('Admin user with this email already exists');
-        process.exit(1);
-      }
-
-      // Hash password
-      const passwordHash = await bcrypt.hash(password, 10);
-
-      // Create admin user
-      const result = await client.query(
-        'INSERT INTO admin_users (email, password_hash) VALUES ($1, $2) RETURNING id, email',
-        [email, passwordHash]
-      );
-
-      console.log('Admin user created successfully:');
-      console.log('ID:', result.rows[0].id);
-      console.log('Email:', result.rows[0].email);
-      console.log('Password:', password);
-      
-    } finally {
-      client.release();
+    if (existing.rows.length > 0) {
+      await pool.query('UPDATE admin_users SET password_hash = $1 WHERE id = $2', [passwordHash, existing.rows[0].id])
+      console.log(`Password updated for existing admin: ${email}`)
+    } else {
+      await pool.query('INSERT INTO admin_users (email, password_hash) VALUES ($1, $2)', [email, passwordHash])
+      console.log(`Admin user created: ${email}`)
     }
-  } catch (error) {
-    console.error('Error creating admin user:', error);
-    process.exit(1);
   } finally {
-    await pool.end();
+    await pool.end()
   }
 }
 
-createAdminUser();
+main().catch((error) => {
+  console.error('Could not create or update the admin user:', error)
+  process.exit(1)
+})

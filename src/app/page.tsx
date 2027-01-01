@@ -1,128 +1,82 @@
-"use client"
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { Hero } from '@/components/site/Hero'
+import { Marquee } from '@/components/site/Marquee'
+import { Services } from '@/components/site/Services'
+import { WorkSection } from '@/components/site/WorkSection'
+import { ProjectsSection } from '@/components/site/ProjectsSection'
+import { WritingSection } from '@/components/site/WritingSection'
+import { AboutSection } from '@/components/site/AboutSection'
+import { ProcessSection } from '@/components/site/ProcessSection'
+import { OpenToRoles } from '@/components/site/OpenToRoles'
+import { ContactSection } from '@/components/site/ContactSection'
+import {
+  getAgentRuns,
+  getCaseStudies,
+  getExperience,
+  getPersonalInfo,
+  getPosts,
+  getProjects,
+  getSkills,
+} from '@/lib/queries'
 
-import { useState, useEffect } from "react";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { ProjectCard } from "@/components/ProjectCard";
-import { fetchWithCache } from "@/lib/cache";
-import { ProjectListSkeleton } from "@/components/ui/page-skeletons";
+export const dynamic = 'force-dynamic'
 
+const TOOLBELT = [
+  'Growth & marketing agents',
+  'Sales follow-up systems',
+  'Repetitive-task automation',
+  'Platform blocker watch',
+  'Next.js',
+  'TypeScript',
+  'PostgreSQL',
+  'FastAPI',
+  'Python',
+  'Django',
+  'Redis',
+  'Docker',
+  'Jira · GitHub · Slack',
+]
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  year: string;
-  tags: string[];
-  slug: string;
-  link: string;
-  live_demo: string;
-  github: string;
-  image: string;
-  demo_link: string;
-  cover_image: string;
-  overview: string;
-  challenge: string;
-  solution: string;
-  impact: string;
-  platform?: string;
-  pypi_url?: string;
-  api_docs_url?: string;
-}
+export default async function HomePage() {
+  const [info, runs, caseStudies, projects, posts, experience, skills] = await Promise.all([
+    getPersonalInfo(),
+    getAgentRuns(4),
+    getCaseStudies(),
+    getProjects(),
+    getPosts(),
+    getExperience(),
+    getSkills(),
+  ])
 
-export default function HomePage() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        // Use cached fetch with 3 minute cache for projects
-        const data = await fetchWithCache<Project[]>('/api/projects', undefined, 3 * 60 * 1000);
-        setProjects(data);
-      } catch (error) {
-        console.error('Failed to fetch projects:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
-
-  if (loading) {
-    return (
-      <>
-        <Header />
-        <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 animate-fade-in">
-          <div className="mb-8 sm:mb-12">
-            <div className="space-y-4 mb-8">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-primary rounded-full"></div>
-                <h1 className="text-2xl sm:text-3xl font-bold">Projects</h1>
-              </div>
-              <p className="text-muted-foreground max-w-2xl">
-                A collection of projects I've built, from web applications to machine learning models and open-source packages.
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border">
-                <div className="text-center">
-                  <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Year</div>
-                </div>
-                <div className="text-center sm:col-span-3 sm:text-left">
-                  <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Project Name</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <ProjectListSkeleton />
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  const stats = [
+    { label: 'Case studies', value: String(caseStudies.length).padStart(2, '0') },
+    { label: 'Builds shipped', value: String(projects.length).padStart(2, '0') },
+    { label: 'Field notes', value: String(posts.length).padStart(2, '0') },
+  ]
 
   return (
     <>
-      <Header />
-      
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 animate-fade-in">
-        <div className="mb-8 sm:mb-12">
-          <div className="space-y-4 mb-8">
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-primary rounded-full"></div>
-              <h1 className="text-2xl sm:text-3xl font-bold">Projects</h1>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              A collection of projects I've built, from web applications to machine learning models and open-source packages.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border">
-              <div className="text-center">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Year</div>
-              </div>
-              <div className="text-center sm:col-span-3 sm:text-left">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Project Name</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="divide-y divide-border">
-          {projects.map((project) => (
-            <ProjectCard 
-              key={project.id} 
-              year={project.year}
-              title={project.title}
-              description={project.description}
-              date={project.year}
-              duration=""
-              tags={project.tags}
-              link={`/project/${project.id}`}
-            />
-          ))}
-        </div>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+      >
+        Skip to work
+      </a>
+      <SiteHeader avatar={info?.avatar} name={info?.name ?? 'Shoile Abdulazeez'} />
+      <main id="main">
+        <Hero info={info} runs={runs} stats={stats} />
+        <Marquee items={TOOLBELT} />
+        <Services />
+        <WorkSection caseStudies={caseStudies} />
+        <ProjectsSection projects={projects} />
+        <WritingSection posts={posts} />
+        <AboutSection info={info} experience={experience} skills={skills} />
+        <ProcessSection />
+        <OpenToRoles info={info} />
+        <ContactSection info={info} />
       </main>
-      
-      <Footer />
+      <SiteFooter info={info} />
     </>
-  );
+  )
 }

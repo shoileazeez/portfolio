@@ -1,40 +1,45 @@
-import { Inter } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { Toaster } from "@/components/ui/toaster"
-import { Toaster as Sonner } from "@/components/ui/sonner"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { QueryProvider } from '@/components/QueryProvider'
+import { Toaster } from '@/components/ui/sonner'
+import { ScrollReveal } from '@/components/site/ScrollReveal'
 import { generateSiteMetadata } from '@/lib/metadata'
 
-const inter = Inter({ subsets: ['latin'] })
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plex-sans',
+  display: 'swap',
+})
 
-// Generate metadata from API
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
+  display: 'swap',
+})
+
 export const generateMetadata = generateSiteMetadata
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport = {
+  themeColor: '#090909',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <QueryProvider>
-            <TooltipProvider>
-              <div className="flex flex-col min-h-screen">
-                {children}
-              </div>
-              <Toaster />
-              <Sonner />
-            </TooltipProvider>
-          </QueryProvider>
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background`} suppressHydrationWarning>
+      <body className="font-sans min-h-screen bg-background text-foreground">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('reveal-ready')",
+          }}
+        />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          {children}
+          <ScrollReveal />
+          <Toaster position="bottom-right" closeButton />
         </ThemeProvider>
       </body>
     </html>

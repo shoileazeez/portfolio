@@ -1,32 +1,14 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyToken } from '@/lib/auth';
+import { NextRequest, NextResponse } from 'next/server'
+import { withAuth } from '@/lib/middleware'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get('admin-token')?.value;
-    
-    if (!token) {
-      return NextResponse.json(
-        { error: 'No token provided' },
-        { status: 401 }
-      );
-    }
-    
-    const payload = await verifyToken(token);
-    
-    if (!payload) {
-      return NextResponse.json(
-        { error: 'Invalid token' },
-        { status: 401 }
-      );
-    }
-    
-    return NextResponse.json({ authenticated: true, user: payload });
-  } catch (error) {
-    console.error('Token verification error:', error);
-    return NextResponse.json(
-      { error: 'Authentication failed' },
-      { status: 401 }
-    );
+    const user = await withAuth(request)
+    if (!user) return NextResponse.json({ ok: false }, { status: 401 })
+    return NextResponse.json({ ok: true, email: user.email })
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 401 })
   }
 }

@@ -1,119 +1,186 @@
-"use client"
+'use client'
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { toast } from 'sonner';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
 
 export function AdminLogin() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const router = useRouter()
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError(null)
 
     try {
       const response = await fetch('/api/admin/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
-      });
+      })
 
-      if (response.ok) {
-        toast.success('Login successful');
-        router.push('/admin/dashboard');
-      } else {
-        const data = await response.json();
-        toast.error(data.error || 'Login failed');
+      const payload = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setError(payload.error || 'Could not sign in.')
+        return
       }
-    } catch (error) {
-      toast.error('An error occurred during login');
+
+      router.replace('/admin/dashboard')
+      router.refresh()
+    } catch {
+      setError('Network error — try again.')
     } finally {
-      setIsLoading(false);
+      setBusy(false)
     }
-  };
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-4 p-3 bg-primary/10 rounded-full w-fit">
-            <Lock className="w-8 h-8 text-primary" />
+    <main className="grid min-h-screen bg-background lg:grid-cols-[1fr_1.05fr]">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-console p-10 text-console-foreground lg:flex">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.16]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative flex items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground">
+            SA
+          </span>
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-console-muted">Portfolio control room</span>
+        </div>
+
+        <div className="relative max-w-md">
+          <h1 className="display text-4xl leading-[1.08]">Your work, editable in one quiet place.</h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-console-muted">
+            Publish case studies, ship project notes, answer inquiries and keep your profile current — everything on the
+            public site reads straight from what you write here.
+          </p>
+
+          <div className="mt-10 rounded-xl border border-console-border bg-black/20 p-5 font-mono text-sm">
+            <p className="text-console-muted">$ whoami</p>
+            <p className="mt-1 text-console-foreground">shoile · admin</p>
+            <p className="mt-3 text-console-muted">$ status</p>
+            <p className="mt-1 text-console-foreground">
+              session required<span className="animate-cursor text-primary">▌</span>
+            </p>
           </div>
-          <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-          <CardDescription>
-            Enter your credentials to access the admin panel
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
-                  className="pl-10"
-                  required
-                />
-              </div>
+        </div>
+
+        <p className="relative font-mono text-xs text-console-muted">Next.js · PostgreSQL · Vercel</p>
+      </section>
+
+      <section className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-20">
+        <div className="mx-auto w-full max-w-sm">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to portfolio
+          </Link>
+
+          <div className="mt-10 flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground lg:hidden">
+              SA
+            </span>
+            <span className="eyebrow text-foreground">Admin</span>
+          </div>
+
+          <h2 className="display mt-3 text-3xl sm:text-4xl">Sign in</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Use the admin account tied to this portfolio. Sessions last 12 hours.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-9 space-y-5">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="email"
+                className="block text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="username"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@domain.com"
+                className="h-11 w-full rounded-xl border border-input bg-card px-3.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
+              />
             </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="password"
+                className="block text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground"
+              >
+                Password
+              </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input
+                <input
                   id="password"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="pl-10 pr-10"
+                  autoComplete="current-password"
                   required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="••••••••••"
+                  className="h-11 w-full rounded-xl border border-input bg-card pl-3.5 pr-11 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
                 />
-                <Button
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
-                  ) : (
-                    <Eye className="w-4 h-4" />
-                  )}
-                </Button>
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
-            <Button 
-              type="submit" 
-              className="w-full" 
-              disabled={isLoading}
+            {error ? (
+              <p
+                role="alert"
+                className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+              >
+                {error}
+              </p>
+            ) : null}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85 disabled:opacity-60"
             >
-              {isLoading ? 'Signing in...' : 'Sign in'}
-            </Button>
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+              {busy ? 'Signing in' : 'Enter dashboard'}
+              {!busy ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
+            </button>
           </form>
-          
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            <p>Don't have an account? Contact the system administrator.</p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+
+          <p className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+            Access is limited to registered admin identities. Forgotten password? Run the <code className="font-mono">create-admin</code>{' '}
+            script locally to reset credentials.
+          </p>
+        </div>
+      </section>
+    </main>
+  )
 }

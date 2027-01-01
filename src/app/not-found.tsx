@@ -1,42 +1,30 @@
-"use client"
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { getPersonalInfo } from '@/lib/queries'
 
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Home, ArrowLeft } from "lucide-react";
+export default async function NotFound() {
+  const info = await getPersonalInfo()
 
-export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <Header />
-      
-      <main className="flex-1 flex items-center justify-center px-6 py-16">
-        <div className="text-center max-w-md">
-          <div className="mb-8">
-            <h1 className="text-6xl font-bold text-muted-foreground mb-4">404</h1>
-            <h2 className="text-2xl font-semibold mb-2">Page Not Found</h2>
-            <p className="text-muted-foreground">
-              The page you're looking for doesn't exist or has been moved.
-            </p>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild>
-              <Link href="/">
-                <Home className="w-4 h-4 mr-2" />
-                Go Home
-              </Link>
-            </Button>
-            <Button variant="outline" onClick={() => window.history.back()}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Go Back
-            </Button>
-          </div>
-        </div>
+    <>
+      <SiteHeader />
+      <main className="shell flex min-h-[60vh] flex-col justify-center py-24">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Error 404</p>
+        <h1 className="display mt-4 max-w-2xl text-4xl sm:text-6xl">This page was never deployed.</h1>
+        <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+          The link may be old, or the work it pointed to has moved. Everything currently live is on the home page.
+        </p>
+        <Link
+          href="/"
+          className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to the portfolio
+        </Link>
       </main>
-      
-      <Footer />
-    </div>
-  );
+      <SiteFooter info={info} />
+    </>
+  )
 }

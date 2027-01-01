@@ -1,0 +1,77 @@
+import Link from 'next/link'
+import { ArrowDownRight, ArrowRight } from 'lucide-react'
+import { RunLog } from './RunLog'
+import type { AgentRun, PersonalInfo } from '@/lib/queries'
+
+type Stat = { label: string; value: string }
+
+export function Hero({
+  info,
+  runs,
+  stats,
+}: {
+  info: PersonalInfo | null
+  runs: AgentRun[]
+  stats: Stat[]
+}) {
+  return (
+    <section className="relative overflow-hidden border-b border-border" aria-labelledby="hero-heading">
+      <div
+        className="grid-paper pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
+        aria-hidden="true"
+      />
+      <div className="shell relative grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-16 lg:py-28">
+        <div className="reveal">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+            </span>
+            Available for freelance work
+          </p>
+
+          <h1
+            id="hero-heading"
+            className="display mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem]"
+          >
+            I build the AI <span className="text-primary">agents</span> and backends that run your operations.
+          </h1>
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+            I&apos;m {info?.name?.split(' ')[0] ?? 'Shoile'} — a freelance full-stack engineer. I map a workflow that
+            eats your team&apos;s week, ship the agent or service that owns it, and leave behind a system you can
+            actually run.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Book a discovery call
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/#work"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
+            >
+              Read the case studies
+              <ArrowDownRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="eyebrow">{stat.label}</dt>
+                <dd className="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <RunLog runs={runs} />
+      </div>
+    </section>
+  )
+}

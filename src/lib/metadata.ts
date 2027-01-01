@@ -1,51 +1,61 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { getPersonalInfo, getSiteMeta } from '@/lib/queries'
 
-// Fetch personal info from API
-async function getPersonalInfoFromAPI() {
-  try {
-    // Use internal API call during build/runtime
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
-    const response = await fetch(`${baseUrl}/api/personal-info`, {
-      cache: 'no-store' // Always fetch fresh data
-    })
-    
-    if (response.ok) {
-      return await response.json()
-    }
-  } catch (error) {
-    console.log('API not available, using fallback metadata')
-  }
-  
-  // Fallback to default values if API is not available
-  return {
-    name: 'Shoile Abdulazeez',
-    title: 'Software Engineer | Full-Stack Developer | AI Enthusiast',
-    bio: 'Portfolio of Shoile Abdulazeez, a full-stack developer and AI enthusiast specializing in web and API development, machine learning, and intelligent applications.',
-    techStack: ['Django', 'FastAPI', 'scikit-learn', 'React', 'Next.js', 'pandas', 'numpy' ],
-    avatar: 'https://avatars.githubusercontent.com/u/170754445?s=400&u=f38310f962ed1a442e43496faaa144419df0e09a&v=4',
-  }
+const FALLBACK = {
+  name: 'Shoile Abdulazeez',
+  title: 'Full-Stack Engineer & AI Automation Developer',
+  description:
+    'Freelance full-stack engineer building AI agents, workflow automation, and production web platforms for growing businesses.',
+  avatar: null as string | null,
+}
+
+function siteUrl() {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+  if (host) return `https://${host.replace(/^https?:\/\//, '')}`
+  return 'http://localhost:3000'
 }
 
 export async function generateSiteMetadata(): Promise<Metadata> {
-  const personalInfo = await getPersonalInfoFromAPI()
-  
-  const title = `${personalInfo.name} - ${personalInfo.title}`
-  const description = personalInfo.bio
-  const image = personalInfo.avatar
-  
+  const [info, meta] = await Promise.all([getPersonalInfo(), getSiteMeta()])
+
+  const name = info?.name ?? FALLBACK.name
+  const title = meta?.site_name ?? `${name} — Full-Stack Engineer & AI Automation Developer`
+  const description = meta?.description ?? info?.bio ?? FALLBACK.description
+  const image = info?.avatar ?? FALLBACK.avatar
+
   return {
-    title,
+    metadataBase: new URL(siteUrl()),
+    title: {
+      default: title,
+      template: `%s | ${name}`,
+    },
     description,
+    keywords: [
+      'AI agents',
+      'workflow automation',
+      'freelance developer',
+      'full-stack engineer',
+      'Next.js developer',
+      'n8n automation',
+      'LLM integrations',
+      name,
+    ],
+    authors: [{ name }],
+    creator: name,
     openGraph: {
+      type: 'website',
       title,
       description,
-      images: [image],
-      type: 'website',
+      siteName: name,
+      ...(image ? { images: [{ url: image, width: 400, height: 400, alt: name }] } : {}),
     },
-    icons: {
-      icon: image,
-      shortcut: image,
-      apple: image,
-    }
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      ...(meta?.twitter_handle ? { creator: meta.twitter_handle } : {}),
+      ...(image ? { images: [image] } : {}),
+    },
+    ...(image ? { icons: { icon: image, shortcut: image, apple: image } } : {}),
   }
 }

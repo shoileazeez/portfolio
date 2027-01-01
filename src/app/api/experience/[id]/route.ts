@@ -1,62 +1,45 @@
-import { NextRequest, NextResponse } from 'next/server';
-import pool from '@/lib/db';
+import { NextRequest, NextResponse } from 'next/server'
+import pool from '@/lib/db'
+import { requireAdmin, readJson, jsonError } from '@/lib/api'
+import { experienceSchema, validationError } from '@/lib/validation'
 
-interface ExperienceParams {
-  params: Promise<{ id: string }>;
-}
+type Params = { params: Promise<{ id: string }> }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: ExperienceParams
-) {
+export async function PUT(request: NextRequest, { params }: Params) {
+  const user = await requireAdmin(request)
+  if (!user) return jsonError('Unauthorized', 401)
+
+  const { id } = await params
+  const parsed = experienceSchema.safeParse(await readJson(request))
+  if (!parsed.success) return jsonError('Validation failed', 422, { issues: validationError(parsed.error).issues })
+
+  const data = parsed.data
   try {
-    const { id } = await params;
-    const data = await request.json();
-    const client = await pool.connect();
-    
-    try {
-      const result = await client.query(`
-        UPDATE experience 
-        SET title = $1, company = $2, period = $3, description = $4, 
-            achievements = $5, technologies = $6, updated_at = CURRENT_TIMESTAMP
-        WHERE id = $7
-        RETURNING *
-      `, [
-        data.title,
-        data.company,
-        data.period,
-        data.description,
-        data.achievements,
-        data.technologies,
-        id
-      ]);
-      
-      return NextResponse.json(result.rows[0]);
-    } finally {
-      client.release();
-    }
+    const { rows } = await pool.query(
+      `UPDATE experience SET title = $1, company = $2, period = $3, description = $4,
+              achievements = $5, technologies = $6, updated_at = CURRENT_TIMESTAMP
+        WHERE id = $7 RETURNING *`,
+      [data.title, data.company, data.period, data.description, data.achievements, data.technologies, id],
+    )
+    if (!rows.length) return jsonError('Experience entry not found', 404)
+    return NextResponse.json(rows[0])
   } catch (error) {
-    console.error('Error updating experience:', error);
-    return NextResponse.json({ error: 'Failed to update experience' }, { status: 500 });
+    console.error('[v0] updating experience failed', error)
+    return jsonError('Could not update experience', 500)
   }
 }
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: ExperienceParams
-) {
+export async function DELETE(request: NextRequest, { params }: Params) {
+  const user = await requireAdmin(request)
+  if (!user) return jsonError('Unauthorized', 401)
+
+  const { id } = await params
   try {
-    const { id } = await params;
-    const client = await pool.connect();
-    
-    try {
-      await client.query('DELETE FROM experience WHERE id = $1', [id]);
-      return NextResponse.json({ success: true });
-    } finally {
-      client.release();
-    }
+    const { rowCount } = await pool.query('DELETE FROM experience WHERE id = $1', [id])
+    if (!rowCount) return jsonError('Experience entry not found', 404)
+    return NextResponse.json({ ok: true })
   } catch (error) {
-    console.error('Error deleting experience:', error);
-    return NextResponse.json({ error: 'Failed to delete experience' }, { status: 500 });
+    console.error('[v0] deleting experience failed', error)
+    return jsonError('Could not delete experience', 500)
   }
 }

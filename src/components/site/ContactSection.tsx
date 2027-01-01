@@ -1,0 +1,79 @@
+import { ContactForm } from './ContactForm'
+import type { PersonalInfo } from '@/lib/queries'
+import { Github, Linkedin, Mail } from 'lucide-react'
+
+export function ContactSection({ info }: { info: PersonalInfo | null }) {
+  const email = info?.email ?? 'shoileabdulazeez@gmail.com'
+
+  return (
+    <section id="contact" className="scroll-mt-16 bg-secondary/40 py-20 sm:py-24" aria-labelledby="contact-title">
+      <div className="shell grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-6 bg-primary" aria-hidden="true" />
+            <span className="eyebrow text-foreground">Contact</span>
+          </div>
+          <h2 id="contact-title" className="display mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+            Tell me what&apos;s slowing your team down.
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+            Send a few lines about the workflow, tool or product you want automated or rebuilt. I&apos;ll reply within
+            one business day with honest next steps — even if that&apos;s pointing you somewhere cheaper than me.
+          </p>
+
+          <div className="mt-9 space-y-3 text-sm">
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-3 font-medium text-foreground transition-colors hover:text-primary"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card">
+                <Mail className="h-4 w-4" />
+              </span>
+              {email}
+            </a>
+          </div>
+
+          <div className="mt-8 flex items-center gap-3">
+            {info?.github ? (
+              <a
+                href={info.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+            ) : null}
+            {info?.linkedin ? (
+              <a
+                href={info.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            ) : null}
+          </div>
+
+          <dl className="mt-10 grid max-w-sm grid-cols-2 gap-6 border-t border-border pt-6">
+            <div>
+              <dt className="eyebrow">Availability</dt>
+              <dd className="mt-1.5 text-sm font-medium">Taking projects this month</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Reply time</dt>
+              <dd className="mt-1.5 text-sm font-medium">Under 24 hours</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="panel p-6 sm:p-8">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  )
+}

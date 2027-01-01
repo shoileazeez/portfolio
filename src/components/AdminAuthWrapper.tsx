@@ -1,53 +1,44 @@
-"use client"
+'use client'
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-interface AdminAuthWrapperProps {
-  children: React.ReactNode
-}
-
-export function AdminAuthWrapper({ children }: AdminAuthWrapperProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null)
+export function AdminAuthWrapper({ children }: { children: React.ReactNode }) {
+  const [status, setStatus] = useState<'checking' | 'allowed'>('checking')
   const router = useRouter()
 
   useEffect(() => {
-    checkAuthentication()
-  }, [])
+    let cancelled = false
 
-  const checkAuthentication = async () => {
-    try {
-      const response = await fetch('/api/admin/auth/verify', {
-        credentials: 'include'
-      })
-      
-      if (response.ok) {
-        setIsAuthenticated(true)
-      } else {
-        setIsAuthenticated(false)
-        router.push('/admin')
+    async function check() {
+      try {
+        const response = await fetch('/api/admin/auth/verify', { credentials: 'include', cache: 'no-store' })
+        if (!response.ok) {
+          if (!cancelled) router.replace('/admin')
+          return
+        }
+        if (!cancelled) setStatus('allowed')
+      } catch {
+        if (!cancelled) router.replace('/admin')
       }
-    } catch (error) {
-      console.error('Authentication check failed:', error)
-      setIsAuthenticated(false)
-      router.push('/admin')
     }
-  }
 
-  // Show loading state while checking authentication
-  if (isAuthenticated === null) {
+    check()
+    return () => {
+      cancelled = true
+    }
+  }, [router])
+
+  if (status === 'checking') {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      <div className="flex min-h-screen items-center justify-center bg-background" role="status" aria-live="polite">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
+          Verifying session
+        </div>
       </div>
     )
   }
 
-  // Show children only if authenticated
-  if (isAuthenticated) {
-    return <>{children}</>
-  }
-
-  // This should not render as user gets redirected, but just in case
-  return null
+  return <>{children}</>
 }

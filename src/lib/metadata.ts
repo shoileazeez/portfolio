@@ -3,9 +3,9 @@ import { getPersonalInfo, getSiteMeta } from '@/lib/queries'
 
 const FALLBACK = {
   name: 'Shoile Abdulazeez',
-  title: 'Full-Stack Engineer & AI Automation Developer',
+  title: 'Full-Stack Software Engineer — AI Agents & Automation',
   description:
-    'Freelance full-stack engineer building AI agents, workflow automation, and production web platforms for growing businesses.',
+    'Full-stack software engineer building AI agents, workflow automation and production web platforms — available for freelance projects and full-time engineering roles.',
   avatar: null as string | null,
 }
 

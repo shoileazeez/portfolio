@@ -8,6 +8,7 @@ import { ProjectsSection } from '@/components/site/ProjectsSection'
 import { WritingSection } from '@/components/site/WritingSection'
 import { AboutSection } from '@/components/site/AboutSection'
 import { ProcessSection } from '@/components/site/ProcessSection'
+import { OpenToRoles } from '@/components/site/OpenToRoles'
 import { ContactSection } from '@/components/site/ContactSection'
 import {
   getAgentRuns,
@@ -72,6 +73,7 @@ export default async function HomePage() {
         <WritingSection posts={posts} />
         <AboutSection info={info} experience={experience} skills={skills} />
         <ProcessSection />
+        <OpenToRoles info={info} />
         <ContactSection info={info} />
       </main>
       <SiteFooter info={info} />

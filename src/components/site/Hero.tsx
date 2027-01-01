@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { ArrowDownRight, ArrowRight } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarClock, FileText } from 'lucide-react'
 import { RunLog } from './RunLog'
+import { bookingUrlFor } from '@/lib/site'
 import type { AgentRun, PersonalInfo } from '@/lib/queries'
 
 type Stat = { label: string; value: string }
@@ -14,6 +15,9 @@ export function Hero({
   runs: AgentRun[]
   stats: Stat[]
 }) {
+  const bookingUrl = bookingUrlFor(info)
+  const resumeUrl = info?.resume_url
+
   return (
     <section className="relative overflow-hidden" aria-labelledby="hero-heading">
       <div
@@ -28,10 +32,10 @@ export function Hero({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-70" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
               </span>
-              Available for freelance
+              Freelance &amp; full-time roles
             </span>
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Acquisition · sales · operations systems
+              AI agents · automation · full-stack
             </span>
           </div>
 
@@ -43,19 +47,21 @@ export function Hero({
           </h1>
 
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            I&apos;m {info?.name?.split(' ')[0] ?? 'Shoile'} — a freelance full-stack engineer. I map the workflow that
-            eats your team&apos;s week, ship the agent or service that owns it, and leave behind a system you can run
-            without me.
+            I&apos;m {info?.name?.split(' ')[0] ?? 'Shoile'} — a full-stack engineer. I map the workflow that eats your
+            team&apos;s week, ship the agent or service that owns it, and leave behind a system you can run without me.
+            I&apos;m available for freelance builds <span className="text-foreground">and full-time engineering roles</span>.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              href="/#contact"
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
+              <CalendarClock className="h-4 w-4" aria-hidden="true" />
               Book a discovery call
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
             <Link
               href="/#work"
               className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
@@ -63,6 +69,18 @@ export function Hero({
               Read the case studies
               <ArrowDownRight className="h-4 w-4" />
             </Link>
+            {resumeUrl ? (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2 py-3 text-sm font-semibold text-foreground link-underline"
+              >
+                <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
+                View CV
+                <ArrowUpRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
 
           <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">

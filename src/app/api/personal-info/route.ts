@@ -28,18 +28,42 @@ export async function PUT(request: NextRequest) {
     const existing = await pool.query('SELECT id FROM personal_info ORDER BY id ASC LIMIT 1')
     if (!existing.rows.length) {
       const inserted = await pool.query(
-        `INSERT INTO personal_info (name, title, bio, intro, avatar, github, linkedin, email)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-        [data.name, data.title, data.bio, data.intro, data.avatar, data.github, data.linkedin, data.email],
+        `INSERT INTO personal_info (name, title, bio, intro, avatar, github, linkedin, email, booking_url, resume_url)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+        [
+          data.name,
+          data.title,
+          data.bio,
+          data.intro,
+          data.avatar,
+          data.github,
+          data.linkedin,
+          data.email,
+          data.booking_url,
+          data.resume_url,
+        ],
       )
       return NextResponse.json(inserted.rows[0])
     }
 
     const { rows } = await pool.query(
       `UPDATE personal_info SET name = $1, title = $2, bio = $3, intro = $4, avatar = $5,
-              github = $6, linkedin = $7, email = $8, updated_at = CURRENT_TIMESTAMP
-        WHERE id = $9 RETURNING *`,
-      [data.name, data.title, data.bio, data.intro, data.avatar, data.github, data.linkedin, data.email, existing.rows[0].id],
+              github = $6, linkedin = $7, email = $8, booking_url = $9, resume_url = $10,
+              updated_at = CURRENT_TIMESTAMP
+        WHERE id = $11 RETURNING *`,
+      [
+        data.name,
+        data.title,
+        data.bio,
+        data.intro,
+        data.avatar,
+        data.github,
+        data.linkedin,
+        data.email,
+        data.booking_url,
+        data.resume_url,
+        existing.rows[0].id,
+      ],
     )
     return NextResponse.json(rows[0])
   } catch (error) {

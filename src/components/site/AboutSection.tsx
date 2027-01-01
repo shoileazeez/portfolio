@@ -36,6 +36,17 @@ export function AboutSection({
                 <p className="mt-1 text-sm text-muted-foreground">
                   {info?.title ?? 'Full-Stack Engineer & AI Automation Developer'}
                 </p>
+                {info?.resume_url ? (
+                  <a
+                    href={info.resume_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary link-underline"
+                  >
+                    View CV
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
 

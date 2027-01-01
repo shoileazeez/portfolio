@@ -91,6 +91,8 @@ export const personalInfoSchema = z.object({
   github: optionalText(800),
   linkedin: optionalText(800),
   email: z.string().trim().email(),
+  booking_url: optionalText(800),
+  resume_url: optionalText(800),
 })
 
 export const contactSchema = z.object({

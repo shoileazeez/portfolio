@@ -1,9 +1,11 @@
-import { Github, Linkedin, Mail } from 'lucide-react'
+import { CalendarClock, Github, Linkedin, Mail } from 'lucide-react'
 import { ContactForm } from './ContactForm'
+import { bookingUrlFor } from '@/lib/site'
 import type { PersonalInfo } from '@/lib/queries'
 
 export function ContactSection({ info }: { info: PersonalInfo | null }) {
   const email = info?.email ?? 'shoileabdulazeez@gmail.com'
+  const bookingUrl = bookingUrlFor(info)
 
   return (
     <section id="contact" className="scroll-mt-16 py-20 sm:py-28" aria-labelledby="contact-title">
@@ -30,6 +32,17 @@ export function ContactSection({ info }: { info: PersonalInfo | null }) {
                 <Mail className="h-4 w-4" aria-hidden="true" />
               </span>
               {email}
+            </a>
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 font-medium text-foreground transition-colors hover:text-primary"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-primary">
+                <CalendarClock className="h-4 w-4" aria-hidden="true" />
+              </span>
+              Prefer to talk? Book a 15-minute call
             </a>
           </div>
 

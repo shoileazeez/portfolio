@@ -14,6 +14,8 @@ type Profile = {
   github: string | null
   linkedin: string | null
   email: string | null
+  booking_url: string | null
+  resume_url: string | null
 }
 
 const EMPTY: Profile = {
@@ -25,6 +27,8 @@ const EMPTY: Profile = {
   github: '',
   linkedin: '',
   email: '',
+  booking_url: '',
+  resume_url: '',
 }
 
 export function ProfilePanel() {
@@ -46,6 +50,8 @@ export function ProfilePanel() {
           github: data.github ?? '',
           linkedin: data.linkedin ?? '',
           email: data.email ?? '',
+          booking_url: data.booking_url ?? '',
+          resume_url: data.resume_url ?? '',
         })
       })
       .catch((error: Error) => toast.error(error.message))
@@ -153,6 +159,27 @@ export function ProfilePanel() {
                 className={inputClass}
                 value={form.linkedin ?? ''}
                 onChange={(event) => setForm({ ...form, linkedin: event.target.value })}
+              />
+            </Field>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Booking URL" htmlFor="pf-booking" hint="Cal.com link used by the 'Book a call' buttons.">
+              <input
+                id="pf-booking"
+                className={inputClass}
+                value={form.booking_url ?? ''}
+                onChange={(event) => setForm({ ...form, booking_url: event.target.value })}
+                placeholder="https://cal.com/..."
+              />
+            </Field>
+            <Field label="Resume / CV URL" htmlFor="pf-resume" hint="Notion, PDF or Google Doc link shown as 'View CV'.">
+              <input
+                id="pf-resume"
+                className={inputClass}
+                value={form.resume_url ?? ''}
+                onChange={(event) => setForm({ ...form, resume_url: event.target.value })}
+                placeholder="https://notion.so/..."
               />
             </Field>
           </div>

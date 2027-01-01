@@ -10,6 +10,8 @@ export type PersonalInfo = {
   github: string | null
   linkedin: string | null
   email: string | null
+  booking_url: string | null
+  resume_url: string | null
 }
 
 export type Project = {
@@ -259,7 +261,9 @@ export function getExperience() {
     'experience',
     async () => {
       const { rows } = await pool.query(
-        'SELECT id, title, company, period, description, achievements, technologies, company_url FROM experience ORDER BY id DESC',
+        `SELECT id, title, company, period, description, achievements, technologies, company_url, sort_order
+           FROM experience
+          ORDER BY sort_order ASC NULLS LAST, id DESC`,
       )
       return rows
     },

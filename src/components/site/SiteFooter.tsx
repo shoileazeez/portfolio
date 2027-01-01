@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
+import { ArrowUpRight, CalendarClock, FileText, Github, Linkedin, Mail } from 'lucide-react'
+import { bookingUrlFor } from '@/lib/site'
 import type { PersonalInfo } from '@/lib/queries'
 
 export function SiteFooter({ info }: { info: PersonalInfo | null }) {
@@ -7,13 +8,15 @@ export function SiteFooter({ info }: { info: PersonalInfo | null }) {
   const email = info?.email ?? 'shoileabdulazeez@gmail.com'
   const year = new Date().getFullYear()
   const surname = (name.split(' ').pop() ?? 'Abdulazeez').toUpperCase()
+  const bookingUrl = bookingUrlFor(info)
+  const resumeUrl = info?.resume_url
 
   return (
     <footer className="relative overflow-hidden border-t border-border">
       <div className="shell pt-20 sm:pt-24">
         <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
           <div>
-            <p className="eyebrow">Have a workflow that needs to run itself?</p>
+            <p className="eyebrow">Have a workflow to automate — or a team to join?</p>
             <a
               href={`mailto:${email}`}
               className="display mt-5 block text-[2.4rem] leading-[1.02] transition-colors hover:text-primary sm:text-6xl lg:text-[4.25rem]"
@@ -85,6 +88,28 @@ export function SiteFooter({ info }: { info: PersonalInfo | null }) {
                     <Mail className="h-4 w-4" aria-hidden="true" /> Email
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <CalendarClock className="h-4 w-4" aria-hidden="true" /> Book a call
+                  </a>
+                </li>
+                {resumeUrl ? (
+                  <li>
+                    <a
+                      href={resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <FileText className="h-4 w-4" aria-hidden="true" /> View CV
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
 

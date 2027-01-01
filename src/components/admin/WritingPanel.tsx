@@ -26,6 +26,7 @@ type Post = {
   read_time: string | null
   tags: string[] | null
   cover_image: string | null
+  external_url: string | null
   views?: number
 }
 
@@ -38,6 +39,7 @@ type FormState = {
   excerpt: string
   tags: string
   cover_image: string
+  external_url: string
   content: string
 }
 
@@ -52,6 +54,7 @@ const EMPTY: FormState = {
   excerpt: '',
   tags: '',
   cover_image: '',
+  external_url: '',
   content: '',
 }
 
@@ -90,6 +93,7 @@ export function WritingPanel() {
         excerpt: full.excerpt ?? '',
         tags: (full.tags ?? []).join(', '),
         cover_image: full.cover_image ?? '',
+        external_url: full.external_url ?? '',
         content: full.content ?? '',
       })
       setOpen(true)
@@ -276,6 +280,20 @@ export function WritingPanel() {
             />
           </Field>
         </div>
+
+        <Field
+          label="External URL"
+          htmlFor="bl-external"
+          hint="Optional — for articles published elsewhere (e.g. LinkedIn). The card links out and /writing/slug redirects there."
+        >
+          <input
+            id="bl-external"
+            className={inputClass}
+            value={form.external_url}
+            onChange={(event) => setForm({ ...form, external_url: event.target.value })}
+            placeholder="https://www.linkedin.com/pulse/..."
+          />
+        </Field>
 
         <Field label="Body (markdown)" htmlFor="bl-content">
           <textarea

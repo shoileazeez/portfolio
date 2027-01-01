@@ -42,35 +42,42 @@ const SERVICES = [
 
 export function Services() {
   return (
-    <section id="services" className="border-b border-border py-20 sm:py-24" aria-labelledby="services-title">
+    <section id="services" className="scroll-mt-16 border-b border-border py-20 sm:py-28" aria-labelledby="services-title">
       <div className="shell">
         <SectionHeading
-          label="What I do"
+          label="Capabilities"
           title="Three ways I plug into your team."
-          description="Most engagements start with one workflow that is costing you hours every week. Everything below is how I get from that problem to something running in production."
+          description="Most engagements start with one workflow that is costing you hours every week. This is how I get from that problem to something running in production."
         />
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+        <div className="mt-14 border-t border-border">
           {SERVICES.map((service) => (
-            <article key={service.title} className="flex flex-col bg-card p-7 sm:p-8">
-              <span className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-background text-primary">
+            <article
+              key={service.title}
+              className="group grid gap-6 border-b border-border py-9 lg:grid-cols-[64px_1fr_1fr] lg:gap-12"
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-xl border border-border bg-card text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
                 <service.icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{service.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{service.summary}</p>
 
-              <ul className="mt-6 space-y-2.5 text-sm text-foreground/85">
-                {service.deliverables.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">{service.title}</h3>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">{service.summary}</p>
+              </div>
 
-              <p className="mt-8 border-t border-border pt-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                {service.engagement}
-              </p>
+              <div className="lg:pl-4">
+                <ul className="space-y-2.5 text-sm text-foreground/85">
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                  {service.engagement}
+                </p>
+              </div>
             </article>
           ))}
         </div>

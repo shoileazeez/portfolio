@@ -13,25 +13,40 @@ const NAV = [
   { href: '/#contact', label: 'Contact' },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({
+  avatar,
+  name = 'Shoile Abdulazeez',
+}: {
+  avatar?: string | null
+  name?: string
+}) {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Shoile Abdulazeez — home">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground">
-            SA
-          </span>
-          <span className="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">Shoile Abdulazeez</span>
+        <Link href="/" className="flex items-center gap-3" aria-label={`${name} — home`}>
+          {avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatar}
+              alt=""
+              className="h-9 w-9 rounded-xl border border-border object-cover"
+            />
+          ) : (
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary font-mono text-xs font-semibold text-primary-foreground">
+              SA
+            </span>
+          )}
+          <span className="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">{name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -42,7 +57,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Start a project
             <ArrowUpRight className="h-3.5 w-3.5" />

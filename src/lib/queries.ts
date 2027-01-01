@@ -62,6 +62,7 @@ export type Post = {
   cover_image: string | null
   tags: string[] | null
   read_time: string | null
+  external_url?: string | null
   content?: string
   views?: number
 }
@@ -74,6 +75,7 @@ export type Experience = {
   description: string | null
   achievements: string[] | null
   technologies: string[] | null
+  company_url?: string | null
 }
 
 export type SkillGroup = {
@@ -221,7 +223,7 @@ export function getPosts(limit = 30) {
     async () => {
       const { rows } = await pool.query(
         `SELECT b.id, b.title, b.slug, b.description, b.excerpt, b.date::text AS date, b.year,
-                b.cover_image, b.tags, b.read_time,
+                b.cover_image, b.tags, b.read_time, b.external_url,
                 COALESCE((SELECT COUNT(*)::int FROM blog_views v WHERE v.blog_id = b.id), 0) AS views
            FROM blogs b
           ORDER BY b.date DESC
@@ -257,7 +259,7 @@ export function getExperience() {
     'experience',
     async () => {
       const { rows } = await pool.query(
-        'SELECT id, title, company, period, description, achievements, technologies FROM experience ORDER BY id DESC',
+        'SELECT id, title, company, period, description, achievements, technologies, company_url FROM experience ORDER BY id DESC',
       )
       return rows
     },

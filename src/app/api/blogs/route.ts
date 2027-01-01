@@ -35,8 +35,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const { rows } = await pool.query(
-      `INSERT INTO blogs (title, description, excerpt, date, year, slug, link, cover_image, tags, read_time, content)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+      `INSERT INTO blogs (title, description, excerpt, date, year, slug, link, cover_image, tags, read_time, content, external_url)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
        RETURNING *`,
       [
         data.title,
@@ -45,11 +45,12 @@ export async function POST(request: NextRequest) {
         data.date,
         year,
         slug,
-        `/writing/${slug}`,
+        data.external_url || `/writing/${slug}`,
         data.cover_image,
         data.tags,
         data.read_time,
         data.content,
+        data.external_url,
       ],
     )
     return NextResponse.json(rows[0], { status: 201 })

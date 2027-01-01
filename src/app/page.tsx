@@ -1,6 +1,7 @@
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { Hero } from '@/components/site/Hero'
+import { Marquee } from '@/components/site/Marquee'
 import { Services } from '@/components/site/Services'
 import { WorkSection } from '@/components/site/WorkSection'
 import { ProjectsSection } from '@/components/site/ProjectsSection'
@@ -19,6 +20,21 @@ import {
 } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
+
+const TOOLBELT = [
+  'AI agents',
+  'Workflow automation',
+  'Next.js',
+  'TypeScript',
+  'PostgreSQL',
+  'FastAPI',
+  'Python',
+  'Django',
+  'Scikit-Learn',
+  'Redis',
+  'Docker',
+  'Jira · GitHub · Slack',
+]
 
 export default async function HomePage() {
   const [info, runs, caseStudies, projects, posts, experience, skills] = await Promise.all([
@@ -41,13 +57,14 @@ export default async function HomePage() {
     <>
       <a
         href="#work"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
       >
         Skip to work
       </a>
-      <SiteHeader />
+      <SiteHeader avatar={info?.avatar} name={info?.name ?? 'Shoile Abdulazeez'} />
       <main id="main">
         <Hero info={info} runs={runs} stats={stats} />
+        <Marquee items={TOOLBELT} />
         <Services />
         <WorkSection caseStudies={caseStudies} />
         <ProjectsSection projects={projects} />

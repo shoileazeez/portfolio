@@ -23,6 +23,7 @@ type Experience = {
   description: string | null
   achievements: string[] | null
   technologies: string[] | null
+  company_url: string | null
 }
 
 type FormState = {
@@ -32,9 +33,18 @@ type FormState = {
   description: string
   achievements: string
   technologies: string
+  company_url: string
 }
 
-const EMPTY: FormState = { title: '', company: '', period: '', description: '', achievements: '', technologies: '' }
+const EMPTY: FormState = {
+  title: '',
+  company: '',
+  period: '',
+  description: '',
+  achievements: '',
+  technologies: '',
+  company_url: '',
+}
 
 export function ExperiencePanel() {
   const [items, setItems] = useState<Experience[]>([])
@@ -73,6 +83,7 @@ export function ExperiencePanel() {
       description: item.description ?? '',
       achievements: (item.achievements ?? []).join('\n'),
       technologies: (item.technologies ?? []).join(', '),
+      company_url: item.company_url ?? '',
     })
     setOpen(true)
   }
@@ -221,6 +232,16 @@ export function ExperiencePanel() {
             className={inputClass}
             value={form.technologies}
             onChange={(event) => setForm({ ...form, technologies: event.target.value })}
+          />
+        </Field>
+
+        <Field label="Company URL" htmlFor="ex-url" hint="Optional — links the company name in the timeline.">
+          <input
+            id="ex-url"
+            className={inputClass}
+            value={form.company_url}
+            onChange={(event) => setForm({ ...form, company_url: event.target.value })}
+            placeholder="https://lodenix.dev"
           />
         </Field>
       </EditorDialog>

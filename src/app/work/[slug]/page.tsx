@@ -45,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader avatar={info?.avatar} name={info?.name} />
       <main className="pb-24">
         <div className="shell pt-10 sm:pt-14">
           <Link

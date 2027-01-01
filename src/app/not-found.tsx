@@ -9,7 +9,7 @@ export default async function NotFound() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader avatar={info?.avatar} name={info?.name} />
       <main className="shell flex min-h-[60vh] flex-col justify-center py-24">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Error 404</p>
         <h1 className="display mt-4 max-w-2xl text-4xl sm:text-6xl">This page was never deployed.</h1>

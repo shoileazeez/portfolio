@@ -37,8 +37,9 @@ export async function PUT(request: NextRequest, { params }: Params) {
     const { rows } = await pool.query(
       `UPDATE blogs SET
          title = $1, description = $2, excerpt = $3, date = $4, year = $5, slug = $6, link = $7,
-         cover_image = $8, tags = $9, read_time = $10, content = $11, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $12
+         cover_image = $8, tags = $9, read_time = $10, content = $11, external_url = $12,
+         updated_at = CURRENT_TIMESTAMP
+       WHERE id = $13
        RETURNING *`,
       [
         data.title,
@@ -47,11 +48,12 @@ export async function PUT(request: NextRequest, { params }: Params) {
         data.date,
         data.date.slice(0, 4),
         data.slug,
-        `/writing/${data.slug}`,
+        data.external_url || `/writing/${data.slug}`,
         data.cover_image,
         data.tags,
         data.read_time,
         data.content,
+        data.external_url,
         id,
       ],
     )

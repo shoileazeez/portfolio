@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   try {
     const { rows } = await pool.query(
-      'SELECT id, title, company, period, description, achievements, technologies FROM experience ORDER BY id DESC',
+      'SELECT id, title, company, period, description, achievements, technologies, company_url FROM experience ORDER BY id DESC',
     )
     return NextResponse.json(rows)
   } catch (error) {
@@ -27,9 +27,9 @@ export async function POST(request: NextRequest) {
   const data = parsed.data
   try {
     const { rows } = await pool.query(
-      `INSERT INTO experience (title, company, period, description, achievements, technologies)
-       VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
-      [data.title, data.company, data.period, data.description, data.achievements, data.technologies],
+      `INSERT INTO experience (title, company, period, description, achievements, technologies, company_url)
+       VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+      [data.title, data.company, data.period, data.description, data.achievements, data.technologies, data.company_url],
     )
     return NextResponse.json(rows[0], { status: 201 })
   } catch (error) {

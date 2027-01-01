@@ -18,17 +18,21 @@ export function RunLog({ runs }: { runs: AgentRun[] }) {
   return (
     <aside
       aria-label="Recent autonomous agent runs"
-      className="reveal-late overflow-hidden rounded-2xl border border-console-border bg-console text-console-foreground shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]"
+      className="reveal-late overflow-hidden rounded-2xl border border-console-border bg-console text-console-foreground shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]"
     >
-      <div className="flex items-center justify-between border-b border-console-border px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-console-muted">
-        <span className="inline-flex items-center gap-2 text-console-foreground">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+      <div className="flex items-center justify-between gap-4 border-b border-console-border px-5 py-3.5">
+        <span className="flex items-center gap-2">
+          <span className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-console-border" />
+            <span className="h-2 w-2 rounded-full bg-console-border" />
+            <span className="h-2 w-2 rounded-full bg-primary/70" />
           </span>
-          agent-run.log
+          <span className="ml-2 font-mono text-xs uppercase tracking-[0.18em] text-console-muted">agent-run.log</span>
         </span>
-        <span>{runs.length} runs</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          live
+        </span>
       </div>
 
       {runs.length === 0 ? (
@@ -41,7 +45,7 @@ export function RunLog({ runs }: { runs: AgentRun[] }) {
                 <p className="text-sm leading-relaxed text-console-foreground/90">{run.summary ?? 'Run completed.'}</p>
                 <RunStatus status={run.status} />
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-console-muted">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-console-muted">
                 <span>
                   {formatDate(run.ran_at)} · {formatTime(run.ran_at)}
                 </span>

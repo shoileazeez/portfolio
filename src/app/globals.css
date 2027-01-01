@@ -4,60 +4,60 @@
 
 @layer base {
   :root {
-    --background: 80 12% 95%;
-    --foreground: 162 16% 7%;
+    --background: 40 20% 97%;
+    --foreground: 0 0% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 162 16% 7%;
+    --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 162 16% 7%;
-    --primary: 228 100% 54%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 80 10% 90%;
-    --secondary-foreground: 162 14% 12%;
-    --muted: 80 10% 90%;
-    --muted-foreground: 160 7% 36%;
-    --accent: 36 88% 52%;
-    --accent-foreground: 162 20% 8%;
-    --destructive: 4 72% 50%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 26 85% 36%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 40 14% 92%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 40 14% 92%;
+    --muted-foreground: 30 6% 36%;
+    --accent: 36 88% 46%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 4 70% 46%;
     --destructive-foreground: 0 0% 100%;
-    --success: 158 74% 34%;
+    --success: 156 70% 30%;
     --success-foreground: 0 0% 100%;
-    --border: 90 10% 85%;
-    --input: 90 10% 82%;
-    --ring: 228 100% 54%;
-    --console: 205 32% 8%;
-    --console-foreground: 160 10% 92%;
-    --console-muted: 160 6% 60%;
-    --console-border: 205 20% 18%;
+    --border: 40 12% 85%;
+    --input: 40 12% 80%;
+    --ring: 26 85% 36%;
+    --console: 0 0% 6%;
+    --console-foreground: 40 14% 93%;
+    --console-muted: 40 6% 58%;
+    --console-border: 0 0% 15%;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 200 16% 6%;
-    --foreground: 160 8% 93%;
-    --card: 205 18% 9%;
-    --card-foreground: 160 8% 93%;
-    --popover: 205 18% 9%;
-    --popover-foreground: 160 8% 93%;
-    --primary: 227 100% 72%;
-    --primary-foreground: 220 40% 8%;
-    --secondary: 205 15% 13%;
-    --secondary-foreground: 160 8% 92%;
-    --muted: 205 15% 13%;
-    --muted-foreground: 160 6% 62%;
-    --accent: 39 90% 60%;
-    --accent-foreground: 200 30% 8%;
-    --destructive: 4 76% 62%;
-    --destructive-foreground: 200 20% 8%;
-    --success: 152 56% 52%;
-    --success-foreground: 200 25% 8%;
-    --border: 205 14% 18%;
-    --input: 205 14% 22%;
-    --ring: 227 100% 72%;
-    --console: 205 24% 10%;
-    --console-foreground: 160 10% 92%;
-    --console-muted: 160 6% 60%;
-    --console-border: 205 18% 20%;
+    --background: 0 0% 3.5%;
+    --foreground: 40 14% 93%;
+    --card: 0 0% 6%;
+    --card-foreground: 40 14% 93%;
+    --popover: 0 0% 6.5%;
+    --popover-foreground: 40 14% 93%;
+    --primary: 35 88% 60%;
+    --primary-foreground: 30 30% 5%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 14% 92%;
+    --muted: 0 0% 9.5%;
+    --muted-foreground: 40 6% 62%;
+    --accent: 35 88% 60%;
+    --accent-foreground: 30 30% 5%;
+    --destructive: 4 78% 62%;
+    --destructive-foreground: 0 0% 6%;
+    --success: 152 55% 50%;
+    --success-foreground: 0 0% 6%;
+    --border: 0 0% 13%;
+    --input: 0 0% 17%;
+    --ring: 35 88% 60%;
+    --console: 0 0% 5.5%;
+    --console-foreground: 40 14% 93%;
+    --console-muted: 40 6% 58%;
+    --console-border: 0 0% 15%;
   }
 }
 
@@ -69,6 +69,11 @@
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
   }
 
   body {
@@ -77,7 +82,7 @@
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.18);
+    background: hsl(var(--primary) / 0.28);
     color: hsl(var(--foreground));
   }
 
@@ -89,19 +94,15 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground;
   }
 
   .display {
-    @apply font-semibold tracking-[-0.03em] text-balance;
-  }
-
-  .rule {
-    @apply border-t border-border;
+    @apply font-semibold tracking-[-0.04em] text-balance;
   }
 
   .panel {
@@ -112,51 +113,53 @@
     @apply underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  .grid-paper {
-    background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.55) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.55) 1px, transparent 1px);
-    background-size: 56px 56px;
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .marquee-track {
+    animation: marquee 38s linear infinite;
   }
 
   .article-body {
-    @apply text-[17px] leading-[1.75] text-foreground/90;
+    @apply text-[17px] leading-[1.78] text-foreground/90;
   }
   .article-body > * + * {
     @apply mt-5;
   }
   .article-body h2 {
-    @apply mt-12 font-sans text-2xl font-semibold tracking-[-0.02em] text-foreground;
+    @apply mt-14 border-t border-border pt-8 font-sans text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-[1.75rem];
   }
   .article-body h3 {
-    @apply mt-9 font-sans text-lg font-semibold tracking-[-0.01em] text-foreground;
+    @apply mt-9 font-sans text-lg font-semibold tracking-[-0.015em] text-foreground;
   }
   .article-body p {
     @apply text-pretty;
   }
   .article-body a {
-    @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary;
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
   }
   .article-body strong {
     @apply font-semibold text-foreground;
   }
   .article-body ul {
-    @apply list-disc space-y-2 pl-5 marker:text-muted-foreground;
+    @apply list-disc space-y-2.5 pl-5 marker:text-primary;
   }
   .article-body ol {
-    @apply list-decimal space-y-2 pl-5 marker:font-mono marker:text-sm marker:text-muted-foreground;
+    @apply list-decimal space-y-2.5 pl-5 marker:font-mono marker:text-sm marker:text-primary;
   }
   .article-body blockquote {
-    @apply border-l-2 border-primary pl-5 font-medium italic text-foreground/80;
+    @apply border-l-2 border-primary pl-5 font-medium italic text-foreground/85;
   }
   .article-body code {
     @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
   }
   .article-body pre {
-    @apply overflow-x-auto rounded-xl border border-border bg-card p-5 font-mono text-sm leading-relaxed;
+    @apply overflow-x-auto rounded-xl border border-border bg-console p-5 font-mono text-sm leading-relaxed text-console-foreground;
   }
   .article-body pre code {
-    @apply bg-transparent p-0 text-[0.9em];
+    @apply bg-transparent p-0 text-[0.9em] text-inherit;
   }
   .article-body hr {
     @apply my-10 border-border;
@@ -171,25 +174,31 @@
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
   .reveal {
-    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .reveal-late {
-    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    animation: reveal-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
   }
 }
 
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -214,7 +223,8 @@
   }
   .reveal,
   .reveal-late,
-  .animate-cursor {
+  .animate-cursor,
+  .marquee-track {
     animation: none;
   }
 }

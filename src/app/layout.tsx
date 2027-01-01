@@ -21,10 +21,7 @@ const plexMono = IBM_Plex_Mono({
 export const generateMetadata = generateSiteMetadata
 
 export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3f4f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0f11' },
-  ],
+  themeColor: '#090909',
   width: 'device-width',
   initialScale: 1,
 }
@@ -33,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} bg-background`} suppressHydrationWarning>
       <body className="font-sans min-h-screen bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
           <Toaster position="bottom-right" closeButton />
         </ThemeProvider>

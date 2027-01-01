@@ -81,7 +81,7 @@ const SECTIONS: {
   },
 ]
 
-export function AdminDashboard() {
+export function AdminDashboard({ avatar, name = 'Shoile Abdulazeez' }: { avatar?: string | null; name?: string }) {
   const [section, setSection] = useState<SectionKey>('overview')
   const [email, setEmail] = useState<string | null>(null)
   const [newMessages, setNewMessages] = useState<number>(0)
@@ -124,13 +124,18 @@ export function AdminDashboard() {
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[264px_1fr]">
       <aside className="flex flex-col bg-console text-console-foreground lg:sticky lg:top-0 lg:h-screen">
         <div className="flex items-center justify-between gap-3 px-5 py-5 lg:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground">
-              SA
-            </span>
-            <span className="flex flex-col">
+          <Link href="/" className="flex items-center gap-3">
+            {avatar ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={avatar} alt="" className="h-9 w-9 rounded-xl border border-console-border object-cover" />
+            ) : (
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary font-mono text-xs font-semibold text-primary-foreground">
+                SA
+              </span>
+            )}
+            <span className="flex min-w-0 flex-col">
               <span className="text-sm font-semibold leading-tight">Control room</span>
-              <span className="font-mono text-xs text-console-muted">portfolio · admin</span>
+              <span className="truncate font-mono text-xs text-console-muted">portfolio · admin</span>
             </span>
           </Link>
         </div>

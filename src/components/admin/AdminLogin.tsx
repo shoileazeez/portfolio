@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
 
-export function AdminLogin() {
+export function AdminLogin({ avatar, name = 'Shoile Abdulazeez' }: { avatar?: string | null; name?: string }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -56,9 +56,14 @@ export function AdminLogin() {
         />
 
         <div className="relative flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground">
-            SA
-          </span>
+          {avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={avatar} alt="" className="h-8 w-8 rounded-lg border border-console-border object-cover" />
+          ) : (
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground">
+              SA
+            </span>
+          )}
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-console-muted">Portfolio control room</span>
         </div>
 
@@ -93,9 +98,14 @@ export function AdminLogin() {
           </Link>
 
           <div className="mt-10 flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground lg:hidden">
-              SA
-            </span>
+            {avatar ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={avatar} alt="" className="h-9 w-9 rounded-lg border border-border object-cover lg:hidden" />
+            ) : (
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary font-mono text-xs font-semibold text-primary-foreground lg:hidden">
+                SA
+              </span>
+            )}
             <span className="eyebrow text-foreground">Admin</span>
           </div>
 

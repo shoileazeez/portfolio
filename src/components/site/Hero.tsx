@@ -15,35 +15,40 @@ export function Hero({
   stats: Stat[]
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border" aria-labelledby="hero-heading">
+    <section className="relative overflow-hidden" aria-labelledby="hero-heading">
       <div
-        className="grid-paper pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
+        className="dot-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_72%)]"
         aria-hidden="true"
       />
-      <div className="shell relative grid gap-14 py-16 sm:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-16 lg:py-28">
+      <div className="shell relative grid gap-14 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.06fr_0.94fr] lg:items-end lg:gap-14 lg:pb-24 lg:pt-20">
         <div className="reveal">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-foreground">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-70" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+              </span>
+              Available for freelance
             </span>
-            Available for freelance work
-          </p>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              AI agents · automation · full-stack
+            </span>
+          </div>
 
           <h1
             id="hero-heading"
-            className="display mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem]"
+            className="display mt-8 text-[2.7rem] leading-[0.98] sm:text-[3.6rem] lg:text-[4.15rem]"
           >
             I build the AI <span className="text-primary">agents</span> and backends that run your operations.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            I&apos;m {info?.name?.split(' ')[0] ?? 'Shoile'} — a freelance full-stack engineer. I map a workflow that
-            eats your team&apos;s week, ship the agent or service that owns it, and leave behind a system you can
-            actually run.
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+            I&apos;m {info?.name?.split(' ')[0] ?? 'Shoile'} — a freelance full-stack engineer. I map the workflow that
+            eats your team&apos;s week, ship the agent or service that owns it, and leave behind a system you can run
+            without me.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/#contact"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -53,18 +58,18 @@ export function Hero({
             </Link>
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground/40"
             >
               Read the case studies
               <ArrowDownRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">
+          <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">
             {stats.map((stat) => (
               <div key={stat.label}>
-                <dt className="eyebrow">{stat.label}</dt>
-                <dd className="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">{stat.value}</dd>
+                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{stat.label}</dt>
+                <dd className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{stat.value}</dd>
               </div>
             ))}
           </dl>

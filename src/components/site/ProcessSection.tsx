@@ -25,18 +25,15 @@ const STEPS = [
 
 export function ProcessSection() {
   return (
-    <section id="process" className="border-b border-border py-20 sm:py-24" aria-labelledby="process-title">
+    <section id="process" className="border-b border-border py-20 sm:py-28" aria-labelledby="process-title">
       <div className="shell">
-        <SectionHeading
-          label="How we work together"
-          title="A short path from messy workflow to shipped system."
-        />
+        <SectionHeading label="How we work together" title="A short path from messy workflow to shipped system." />
 
-        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((item) => (
-            <li key={item.step} className="border-t border-border pt-5">
-              <span className="font-mono text-sm text-primary">{item.step}</span>
-              <h3 className="mt-3 text-lg font-semibold tracking-[-0.015em]">{item.title}</h3>
+            <li key={item.step} className="border-t border-border pt-6">
+              <span className="font-mono text-sm tracking-[0.1em] text-primary">{item.step}</span>
+              <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{item.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{item.body}</p>
             </li>
           ))}

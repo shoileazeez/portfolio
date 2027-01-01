@@ -68,7 +68,8 @@ export const postSchema = z.object({
   read_time: optionalText(60),
   tags: tagList,
   cover_image: optionalText(800),
-  content: z.string().trim().min(10),
+  external_url: optionalText(800),
+  content: z.string().trim().min(3),
 })
 
 export const experienceSchema = z.object({
@@ -78,6 +79,7 @@ export const experienceSchema = z.object({
   description: optionalText(4000),
   achievements: z.union([z.array(z.string()), z.string()]).optional().transform(toLines),
   technologies: tagList,
+  company_url: optionalText(800),
 })
 
 export const personalInfoSchema = z.object({

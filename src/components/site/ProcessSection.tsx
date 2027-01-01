@@ -23,6 +23,27 @@ const STEPS = [
   },
 ]
 
+const PRICING = [
+  {
+    tag: 'One time',
+    title: 'Implementation',
+    body: 'A defined fee to plan, build, connect, launch and hand over the system.',
+    items: ['Discovery and solution design', 'Development and integrations', 'Testing, deployment and onboarding'],
+  },
+  {
+    tag: 'Recurring',
+    title: 'Management',
+    body: 'A monthly fee for the level of care and improvement your system needs.',
+    items: ['Monitoring and maintenance', 'Optimisation and reporting', 'Agreed support and improvements'],
+  },
+  {
+    tag: 'Pass through',
+    title: 'Infrastructure & usage',
+    body: 'Third-party and operating costs are itemised separately so usage stays transparent.',
+    items: ['Hosting, database and APIs', 'AI model and messaging usage', 'Other agreed external services'],
+  },
+]
+
 export function ProcessSection() {
   return (
     <section id="process" className="border-b border-border py-20 sm:py-28" aria-labelledby="process-title">
@@ -38,6 +59,37 @@ export function ProcessSection() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-20 border-t border-border pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">How it is priced</span>
+              <h3 className="display mt-3 text-2xl sm:text-3xl">Pay for the whole system, not the hours.</h3>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Every proposal separates the one-time build, the monthly management and the estimated third-party usage, so
+              there are no surprise invoices and no blanket promise of unlimited AI usage.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {PRICING.map((tier) => (
+              <article key={tier.title} className="panel flex flex-col p-7">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{tier.tag}</span>
+                <h4 className="mt-3 text-xl font-semibold tracking-[-0.025em]">{tier.title}</h4>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{tier.body}</p>
+                <ul className="mt-6 space-y-2.5 border-t border-border pt-5 text-sm text-foreground/85">
+                  {tier.items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

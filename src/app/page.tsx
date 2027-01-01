@@ -22,15 +22,16 @@ import {
 export const dynamic = 'force-dynamic'
 
 const TOOLBELT = [
-  'AI agents',
-  'Workflow automation',
+  'Growth & marketing agents',
+  'Sales follow-up systems',
+  'Repetitive-task automation',
+  'Platform blocker watch',
   'Next.js',
   'TypeScript',
   'PostgreSQL',
   'FastAPI',
   'Python',
   'Django',
-  'Scikit-Learn',
   'Redis',
   'Docker',
   'Jira · GitHub · Slack',

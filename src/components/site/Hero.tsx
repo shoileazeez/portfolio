@@ -31,7 +31,7 @@ export function Hero({
               Available for freelance
             </span>
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              AI agents · automation · full-stack
+              Acquisition · sales · operations systems
             </span>
           </div>
 
